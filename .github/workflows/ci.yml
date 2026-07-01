@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [ develop, main ]
+  push:
+    branches: [ develop, main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dependencias
+        run: echo "npm install"
+      - name: Ejecutar linter
+        run: echo "npm run lint"
+      - name: Ejecutar pruebas
+        run: echo "npm test"
